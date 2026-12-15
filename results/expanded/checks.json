@@ -1,0 +1,22 @@
+{
+  "passed": true,
+  "cohort_readers": 871,
+  "cohort_rows": 796603,
+  "original_reader_estimates_reappear_in_expanded": true,
+  "odd_even_split_and_word_filters_unchanged": true,
+  "both_halves_explicitly_required": true,
+  "public_coordinates_have_no_reader_ids": true,
+  "public_coordinate_decimal_places": 12,
+  "population_prediction": "Shared coefficients and train-only reader intercepts/scaling/variance; held-out whole texts for the same readers. Gaussian log density of log duration.",
+  "site_sensitivity": "Cluster by 24 language labels. Centering subtracts each label mean per half. Labels need not correspond to independent collection sites.",
+  "limitations": [
+    "Expanded cohort includes the original 120; not independent replication.",
+    "Source outlier masks use all texts.",
+    "Intervals do not include sampling of new texts.",
+    "OLS slopes contain estimation error."
+  ],
+  "runtime_seconds": 16.601460834000136,
+  "python": "3.12.16",
+  "numpy": "2.3.5",
+  "pandas": "2.2.3"
+}

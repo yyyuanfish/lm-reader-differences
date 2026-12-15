@@ -6,13 +6,57 @@ An exploratory pilot and proposal for **Computational Cognitive Modeling of Lang
 
 This repository contains the completed pilot analysis, numerical outputs, standalone result figures and reproducibility documentation. Presentation files and speaker materials are kept locally. The planned Qwen3/SmolLM3 scoring and hierarchical analysis have **not** been run. The completed pilot uses existing human eye movements and released GPT-2/XGLM surprisal scores. It makes no paid API calls and trains no model.
 
-## Start here
+## Expanded results for Thursday
+
+**871 readers · 796,603 reader–word observations · 1,583 distinct word positions · 12 English passages.** The 120 pilot readers are included. An explicit coverage audit excluded two of the original 873 candidates who lacked one text set. Neither was in the pilot. Every model uses the same observations.
+
+**RQ1. Does the response to model disagreement recur across passages?** After holding mean standardized surprisal constant, reader slopes for the signed GPT-2 versus XGLM contrast correlate weakly across whole-text sets. The fixed-split estimate is **r = 0.090 [0.020, 0.162]**. In the additional 751 readers alone it is 0.100 [0.026, 0.174]. All intervals here resample readers and condition on the passages. Error in individual slopes may attenuate their correlation.
+
+![One point represents a reader's slopes on two sets of passages](figures/expanded_contrast.png)
+
+Across all **462** unordered six-versus-six partitions, the median contrast correlation was **0.101**, with range **0.027–0.163**. The same 12 texts appear in every partition. This exploratory check measures sensitivity to regrouping. It does not yield 462 independent replications.
+
+![Counts for all 462 text splits](figures/expanded_splits.png)
+
+**RQ2. Does averaging improve the result?** The answer depends on which outcome matters. Shared-slope prediction uses training reader intercepts and tests the other six texts. Stability uses separate slopes for each person and text set.
+
+| Score | Slope correlation | 95% reader interval | Held-out log density gain per 1,000 observations (nats) |
+|---|---:|---:|---:|
+| GPT-2 | 0.337 | [0.272, 0.399] | 4.597 |
+| XGLM | 0.226 | [0.152, 0.297] | 4.093 |
+| Equal-weight mean | 0.305 | [0.235, 0.373] | 5.072 |
+
+Averaging gained only **0.47 nats per 1,000 predictions** over GPT-2. This descriptive difference has no uncertainty interval and the released outlier flags use all passages. The paired stability difference was **−0.032 [−0.064, −0.001]** versus GPT-2 and **+0.079 [0.046, 0.112]** versus XGLM. The average ranked below GPT-2 in 459 partitions and above XGLM in all 462. These estimates concern observed slopes and cannot establish a stable cognitive trait.
+
+![Prediction and reader stability favor different choices](figures/population_prediction.png)
+
+![Same measures for the original and expanded cohorts](figures/expanded_stability.png)
+
+[Expanded methods and figure guide / 扩样说明](docs/expanded.md) · [Numerical results](results/expanded) · [Checks](checks/expanded.json) · [Evidence and model cards](docs/literature_evidence_map.md) · [Analysis history](plan/progress.md)
+
+### Reproduce the expansion
+
+Run these commands from the repository root using Python 3.12 and the packages in requirements.txt. The checked-in original pilot results serve as the 120-reader comparison. Local files containing source IDs stay in ignored folders.
+
+```bash
+python -m pip install -r requirements.txt
+python scripts/download_data.py
+python scripts/run_pilot.py --sample-size 0 --require-complete-coverage --skip-row-export --output-dir analysis_outputs/expanded
+python scripts/run_expanded_checks.py
+python scripts/check_materials.py
+python scripts/plot_expanded.py
+python scripts/verify_expanded.py
+```
+
+The analysis used NumPy 2.3.5 and pandas 2.2.3. The expanded figures were rendered with Matplotlib 3.10.7. The pinned 3.10.8 used for the original pilot may give different image bytes. The plot script updates the manifest on each render.
+
+## Original 120-reader pilot archive
 
 - [How to explain each result figure / 图表讲解](docs/figure_walkthrough.md)
 - [Exact methods and analysis decisions](docs/methods.md)
 - [Consistency-check results](checks/verification.json) and [fresh-run reproduction record](checks/reproduction.json)
 
-## What was done
+### What was done in the first pilot
 
 1. Read two public files from the [Milsthen et al. MECO predictability project](https://osf.io/ehgxk/), checking the source versions with SHA-256 hashes.
 2. Apply common L2/reading-time/score-availability filters and a minimum text-coverage rule.
@@ -23,7 +67,7 @@ This repository contains the completed pilot analysis, numerical outputs, standa
 
 The repository version was rerun directly from the original CSVs, without the earlier local pickle cache. Its summary and numerical result tables reproduced the values in the presentation exactly in the recorded environment.
 
-## Pilot results
+### Pilot results for 120 readers
 
 | Predictor | Cross-text correlation of estimated slopes | 95% reader-bootstrap interval |
 | --- | ---: | ---: |
@@ -44,7 +88,7 @@ Held-out RMSE in natural-log milliseconds is 0.4995 for controls, 0.4975 for GPT
 
 ![Held-out prediction and split sensitivity](figures/prediction_and_splits.png)
 
-## Reproduce the pilot
+### Reproduce the original pilot
 
 Tested with Python 3.12.16, numpy 2.3.5 and pandas 2.2.3. The source download is approximately 367 MB. Source data and large row-level outputs are excluded from Git.
 
@@ -68,13 +112,13 @@ python scripts/run_pilot.py --data-dir /path/to/data
 
 `run_pilot.py` writes the complete local outputs to ignored `analysis_outputs/`. `export_results.py` copies small tables to `results/` and replaces source reader IDs with deterministic display labels R001–R120. It exports the scatter coordinates rounded to six decimals, matching the PowerPoint chart. Correlations use the unrounded coefficients.
 
-## Figure reproducibility
+### Original figure reproducibility
 
 [plot_results.py](scripts/plot_results.py) generates three standalone figures in PNG and SVG formats directly from the published result tables. The numerical values and all 120 scatter coordinates agree with the local presentation. The public repository contains the independent plots, not slide exports.
 
 The verification script recomputes correlations, bootstrap intervals, paired differences and prediction summaries, checks plotting coordinates against the coefficients, and verifies the generated figure hashes. It runs without PPT or PDF files. Full coefficients are in [results/reader_slopes.csv](results/reader_slopes.csv).
 
-## What this pilot cannot establish
+### What this pilot cannot establish
 
 - Separately estimated OLS slopes contain measurement error. Their correlation is not a latent reliability estimate.
 - Bootstrap intervals resample readers and condition on the chosen texts. They do not account for new-text populations or site clustering.

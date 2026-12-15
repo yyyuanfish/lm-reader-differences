@@ -1,4 +1,6 @@
-# How to explain the pilot figures / 图表讲解
+# Original 120-reader pilot figures / 初版图表讲解
+
+For the current figures see the [871-reader analysis / 最新扩样图表讲解](expanded.md).
 
 These standalone figures use the same numerical results and scatter coordinates as the local proposal presentation. The pilot reanalyses public human eye-tracking data and released GPT-2/XGLM scores. It does not contain new Qwen, SmolLM or Astra inference.
 

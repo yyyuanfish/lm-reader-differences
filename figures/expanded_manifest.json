@@ -1,0 +1,34 @@
+[
+  {
+    "path": "figures/expanded_stability.png",
+    "sha256": "c0db0c7a5cf4a18a09935207f5fb72fa2ee7796719e5fbf33e2c0b65eb88e173"
+  },
+  {
+    "path": "figures/expanded_stability.svg",
+    "sha256": "0d42257e57cdbf4af7a117814bd5455afe3afc56ed35b05bffb9bf9cf4356b1f"
+  },
+  {
+    "path": "figures/expanded_contrast.png",
+    "sha256": "d650869d8886e6d6eab50293756b2df063e2b0113e011536cd8106ad395f61c3"
+  },
+  {
+    "path": "figures/expanded_contrast.svg",
+    "sha256": "860d3ed4aceefe34dd0fd7e8a0855264fa7bdce47b0b96d36f580164e3ca5ead"
+  },
+  {
+    "path": "figures/expanded_splits.png",
+    "sha256": "09fcce25638898b0bdbc5d5db7b48317901af199974a3d064633b057e0b5c479"
+  },
+  {
+    "path": "figures/expanded_splits.svg",
+    "sha256": "955ff735ff7292ca32b02819e8537b6dea406b6d8b0724cca0e635582b8d849d"
+  },
+  {
+    "path": "figures/population_prediction.png",
+    "sha256": "03a06fd07e164374c1b402c8143622c4680ad319de036a948aca9400a12b2b49"
+  },
+  {
+    "path": "figures/population_prediction.svg",
+    "sha256": "aff21c4c5878267f290800f5ba7839e7b21ab8ef49f3907a91ba17e0ca0dcab9"
+  }
+]

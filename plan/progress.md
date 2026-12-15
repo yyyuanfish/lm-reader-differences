@@ -1,0 +1,7 @@
+# Analysis history for the proposal
+
+1. The original pilot used a fixed sample of 120 readers from the released dataset. It informed the [exploratory protocol](experiment-protocol.md).
+2. The expanded run audited eligibility. Two candidates lacked an entire text set. All 871 readers with complete coverage entered the fixed analysis, including every original pilot reader. The [checks](../results/expanded/checks.json) cover inclusion, the pooled prediction benchmark and the 24 language labels.
+3. After inspecting the results, we added exploratory diagnostics for the additional 751, all unique text partitions, the common 690 readers, and resampling at different sample sizes. The 20 random partitions and the prespecified fixed split remain available. See [materials checks](../results/expanded/material_checks.json).
+4. [Numerical verification](../checks/expanded.json) covers both paired bootstrap comparisons, the five slope correlations including the joint mean, all 871 plot coordinates, 462 partitions, fold aggregation and the figure manifest. Estimates and figures are based on released scores and fixated words.
+5. Planned work tests recovery of reader covariance under known effects and noise. A joint model should allow reader, item and passage variation and check preceding-word effects. Consider one optional extension after recovery and prediction checks. No new language model or human data were collected for this pilot.

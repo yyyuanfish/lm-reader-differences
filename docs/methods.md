@@ -1,4 +1,6 @@
-# Exact pilot methods
+# Original pilot methods for 120 readers
+
+See [the expanded methods](expanded.md) for the 871-reader run, the coverage audit and the new prediction benchmark.
 
 This document describes the **completed exploratory OLS pilot**. The proposed joint hierarchical model and new-model scoring are future work. Code: [run_pilot.py](../scripts/run_pilot.py). Results: [pilot_summary.json](../results/pilot_summary.json).
 
@@ -16,7 +18,7 @@ Apply all of the following to every model comparison:
 
 These rules retain 924,923 rows from 1,106 L2 readers. The outcome is conditional on a valid fixation and includes rereading. It does not model skipping.
 
-Set A contains texts 1, 3, 5, 7, 9 and 11. Set B contains 2, 4, 6, 8, 10 and 12. Readers need at least 180 retained rows and at least three texts in each initial half. There are 873 eligible readers. Use numpy's default random generator with seed 20261215 to sample 120 without replacement from the sorted eligible IDs.
+Set A contains texts 1, 3, 5, 7, 9 and 11. Set B contains 2, 4, 6, 8, 10 and 12. Readers need at least 180 retained rows and at least three texts in each initial half. The historical selection produced 873 candidates because the minimum operator skipped missing halves. Two of those candidates lacked one half. Both fell outside the sample of 120. The expanded analysis explicitly requires both halves, yielding 871 eligible readers. Use numpy's default random generator with seed 20261215 to sample 120 without replacement from the sorted historical candidate IDs.
 
 The resulting sample has 109,363 records, 1,583 distinct word positions, 12 texts and 24 language/site labels. Median records per reader: 890. Minimum records in either half: 223. The published display labels R001–R120 preserve the same row ordering without distributing the original reader IDs.
 
@@ -85,6 +87,6 @@ The source CSV hashes were checked. The repository pilot was rerun from CSVs rat
 
 ## Planned study, not yet executed
 
-Score the 12 texts with Qwen3-1.7B-Base and SmolLM3-3B-Base, audit token alignment and preprocessing, and fit a joint hierarchical model with correlated M/D reader effects across text halves. Report variances, covariance and correlation together. Run parameter-recovery simulations before interpreting near-zero variance or unstable correlations. Consider one extension with preceding-word difficulty, and keep preprocessing within training folds for a stricter prediction evaluation.
+The original plan called for two new models. The revised plan prioritizes the released predictors and leaves one extension optional. Fit a joint hierarchical model with correlated M/D reader effects across text halves. Report variances, covariance and correlation together. Run parameter-recovery simulations before interpreting near-zero variance or unstable correlations. Consider one extension with preceding-word difficulty, and keep preprocessing within training folds for a stricter prediction evaluation.
 
 The present pilot does not establish latent traits, causal mechanisms, model superiority in general, or results for the newer models.

@@ -12,6 +12,12 @@ ROOT = Path(__file__).resolve().parents[1]
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument('--data-dir', type=Path, default=ROOT / 'data')
 parser.add_argument('--output-dir', type=Path, default=ROOT / 'analysis_outputs')
+parser.add_argument('--sample-size', type=int, default=120,
+                    help='Reader count; 0 uses all eligible readers. Default preserves the original pilot.')
+parser.add_argument('--skip-row-export', action='store_true',
+                    help='Omit the large intermediate reader-word table.')
+parser.add_argument('--require-complete-coverage', action='store_true',
+                    help='Explicitly require nonmissing coverage in both halves (used in expanded analysis).')
 args = parser.parse_args()
 DATA = args.data_dir.resolve()
 OUT = args.output_dir.resolve()
@@ -40,8 +46,19 @@ TEXT_B = [2,4,6,8,10,12]
 d['half'] = np.where(d.trialnum.isin(TEXT_A),'A','B')
 coverage = d.groupby(['uniform_id','half']).agg(n=('dur','size'),texts=('trialnum','nunique')).unstack('half')
 eligible = coverage[(coverage['n'].min(axis=1)>=180)&(coverage['texts'].min(axis=1)>=3)].index.to_numpy()
+if args.require_complete_coverage or args.sample_size != 120:
+    # pandas min skips missing halves. The original 120 sampled readers all
+    # had both halves, but two unsampled candidates did not. Keep the default
+    # sampling path for exact reproduction; use this audit in the expanded run.
+    counts['coverage_candidates_before_both_halves_audit'] = len(eligible)
+    eligible = coverage[(coverage['n'].notna().all(axis=1)) &
+                        (coverage['texts'].notna().all(axis=1)) &
+                        (coverage['n'].min(axis=1)>=180) &
+                        (coverage['texts'].min(axis=1)>=3)].index.to_numpy()
 counts['eligible_readers'] = len(eligible)
-ids = sorted(rng.choice(np.sort(eligible),size=min(120,len(eligible)),replace=False))
+if args.sample_size < 0:
+    raise ValueError('--sample-size must be nonnegative')
+ids = sorted(eligible if args.sample_size == 0 else rng.choice(np.sort(eligible),size=min(args.sample_size,len(eligible)),replace=False))
 d = d[d.uniform_id.isin(ids)].sort_values(['uniform_id','trialnum','wordnum']).copy()
 counts.update(pilot_readers=len(ids),pilot_rows=len(d),pilot_words=d.unique_id.nunique(),pilot_texts=d.trialnum.nunique())
 counts['pilot_sites'] = d.lang.nunique()
@@ -55,7 +72,8 @@ scales = {c:(float(stim[c].mean()),float(stim[c].std(ddof=0))) for c in scale_co
 for c,(mu,sd) in scales.items(): d['z_'+c]=(d[c]-mu)/sd
 d['M'] = (d.z_GPT2+d.z_XGLM)/2
 d['D'] = (d.z_GPT2-d.z_XGLM)/2
-d.to_csv(OUT/'pilot_rows.csv',index=False)
+if not args.skip_row_export:
+    d.to_csv(OUT/'pilot_rows.csv',index=False)
 pd.DataFrame({'uniform_id':ids}).to_csv(OUT/'sampled_readers.csv',index=False)
 
 def fit(part, predictors, text_intercepts=True):

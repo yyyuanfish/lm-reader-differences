@@ -1,0 +1,11 @@
+{
+  "passed": true,
+  "paired_reader_resamples": 2000,
+  "paired_differences_verified": 2,
+  "predictor_intervals_verified": 5,
+  "contrast_points_verified": 871,
+  "public_plot_decimals": 12,
+  "balanced_splits_verified": 462,
+  "prediction_fold_rows_checked": 10,
+  "png_and_svg_checksums_verified": 8
+}
