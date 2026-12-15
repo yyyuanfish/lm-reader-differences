@@ -1,0 +1,16 @@
+[
+  {
+    "file": "surprisal_mecol2.csv",
+    "url": "https://osf.io/download/q2gw5/",
+    "bytes": 156506,
+    "sha256": "96165c3b2341b43ef57b54fce4d9677733b42060b7f7eaaa48d671f63bfb12ac",
+    "retrieved": "2026-12-15"
+  },
+  {
+    "file": "Mecol2_ready.csv",
+    "url": "https://osf.io/download/6a4e673bde89538e106e0dd3/",
+    "bytes": 367050151,
+    "sha256": "bce49bf3ad69e9f92dcf021eefec538a766dbecc070d631402ba6a6e5431bf52",
+    "retrieved": "2026-12-15"
+  }
+]

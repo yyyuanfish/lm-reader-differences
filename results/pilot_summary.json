@@ -1,0 +1,176 @@
+{
+  "status": "Exploratory pilot, real human data; no new LM inference",
+  "seed": 20261215,
+  "counts": {
+    "released_rows": 1384371,
+    "released_readers": 1201,
+    "word_positions": 1658,
+    "l2_readers": 1106,
+    "l2_rows_before_common_filters": 1266855,
+    "common_valid_l2_rows": 924923,
+    "common_valid_l2_readers": 1106,
+    "eligible_readers": 873,
+    "pilot_readers": 120,
+    "pilot_rows": 109363,
+    "pilot_words": 1583,
+    "pilot_texts": 12,
+    "pilot_sites": 24,
+    "median_rows_per_reader": 890.0,
+    "min_rows_per_half": 223
+  },
+  "text_A": [
+    1,
+    3,
+    5,
+    7,
+    9,
+    11
+  ],
+  "text_B": [
+    2,
+    4,
+    6,
+    8,
+    10,
+    12
+  ],
+  "scales": {
+    "GPT2": [
+      5.232900494894376,
+      3.9098667097460558
+    ],
+    "XGLM": [
+      4.747522065398531,
+      3.758200623219732
+    ],
+    "length": [
+      4.843335439039798,
+      2.4905566673952997
+    ],
+    "freq": [
+      5.507609353277057,
+      1.344436748876459
+    ],
+    "wordnum": [
+      72.90966519267214,
+      43.593352044380445
+    ]
+  },
+  "word_metrics": {
+    "gpt2_xglm_raw_word_r": 0.7516824415585175,
+    "D_sd": 0.3523617164516333
+  },
+  "correlations": [
+    {
+      "predictor": "GPT2",
+      "r": 0.3406212424317309,
+      "ci_low": 0.17275696982019026,
+      "ci_high": 0.5001615955643934,
+      "n_readers": 120
+    },
+    {
+      "predictor": "XGLM",
+      "r": 0.06945594459296638,
+      "ci_low": -0.12817878911821154,
+      "ci_high": 0.2710839442080971,
+      "n_readers": 120
+    },
+    {
+      "predictor": "Average",
+      "r": 0.2250570671424032,
+      "ci_low": 0.035410695524011195,
+      "ci_high": 0.40575030370480586,
+      "n_readers": 120
+    },
+    {
+      "predictor": "JointMean",
+      "r": 0.2436460590527427,
+      "ci_low": 0.057721281944078065,
+      "ci_high": 0.41802580369761533,
+      "n_readers": 120
+    },
+    {
+      "predictor": "Contrast",
+      "r": 0.027847592859136686,
+      "ci_low": -0.17003820825657795,
+      "ci_high": 0.24592676988723683,
+      "n_readers": 120
+    }
+  ],
+  "paired_differences": [
+    {
+      "comparison": "Average minus GPT2",
+      "delta_r": -0.11556417528932772,
+      "ci_low": -0.18707379040615224,
+      "ci_high": -0.04190188093598088
+    },
+    {
+      "comparison": "Average minus XGLM",
+      "delta_r": 0.1556011225494368,
+      "ci_low": 0.054592073375623544,
+      "ci_high": 0.2566979444900146
+    }
+  ],
+  "heldout_prediction": [
+    {
+      "predictor": "Average",
+      "rmse_log_ms": 0.4974539905414276,
+      "n_predictions": 109363
+    },
+    {
+      "predictor": "Controls",
+      "rmse_log_ms": 0.49951437658086256,
+      "n_predictions": 109363
+    },
+    {
+      "predictor": "GPT2",
+      "rmse_log_ms": 0.49753902716158727,
+      "n_predictions": 109363
+    },
+    {
+      "predictor": "XGLM",
+      "rmse_log_ms": 0.49819623205343344,
+      "n_predictions": 109363
+    }
+  ],
+  "text_split_range": {
+    "GPT2": {
+      "min": 0.28493075323606804,
+      "max": 0.5340185599514935,
+      "median": 0.3962864113890834
+    },
+    "XGLM": {
+      "min": 0.09435503861991514,
+      "max": 0.35023527847340186,
+      "median": 0.193225940331482
+    },
+    "Average": {
+      "min": 0.2052377595168635,
+      "max": 0.47651841433734826,
+      "median": 0.3189380094951302
+    },
+    "JointMean": {
+      "min": 0.21805728204752772,
+      "max": 0.4928738790487528,
+      "median": 0.34423542804815216
+    },
+    "Contrast": {
+      "min": 0.01334957832739209,
+      "max": 0.1945811749739676,
+      "median": 0.09170214304526793
+    }
+  },
+  "limitations": [
+    "OLS slopes contain estimation error; correlations are not latent reliability.",
+    "95% bootstrap intervals resample readers and condition on this text split.",
+    "The 20 split results describe sensitivity, not 20 independent replications.",
+    "Shared release outlier flags use all texts; prediction is a pipeline check, not a pristine test set.",
+    "Selection requires >=180 valid rows and >=3 texts in each initial half.",
+    "No causal mechanism, cognitive trait, or modern-model conclusion follows."
+  ],
+  "software": {
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "pandas": "2.2.3"
+  }
+}

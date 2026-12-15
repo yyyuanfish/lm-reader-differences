@@ -1,0 +1,17 @@
+{
+  "passed": true,
+  "input_mode": "Original CSV source files, no pickle cache",
+  "summary_exactly_equal_to_presented_pilot": true,
+  "tables_checked": [
+    "reader_slopes",
+    "pilot_correlations",
+    "heldout_prediction",
+    "paired_reliability_differences",
+    "text_split_sensitivity"
+  ],
+  "software": {
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "pandas": "2.2.3"
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "description": "Standalone plots generated from the released pilot result tables.",
+  "files": [
+    {
+      "path": "figures/slope_stability.png",
+      "sha256": "0e99ff2c189fe3b5eb97fbe553e2fb0f50189f445c5d42b9e8aa2a14e61dce2e"
+    },
+    {
+      "path": "figures/slope_stability.svg",
+      "sha256": "8ba024424f4f827e5e9a4b75593c1f482b51ff0438ada0e2990e8134ec1c30c1"
+    },
+    {
+      "path": "figures/reader_contrast.png",
+      "sha256": "7938ebf78cf3b8bdea974153c4baadbc286a7f9564c2c7c7434d820b0241dbff"
+    },
+    {
+      "path": "figures/reader_contrast.svg",
+      "sha256": "feb60d0e18fbb84ce7c331e4c4646f723ea13d9451a5d50fca6624c9050a87b9"
+    },
+    {
+      "path": "figures/prediction_and_splits.png",
+      "sha256": "e7a8c48e2d83f9e08c6916fadfd377dc98c5df9df7b7d9da8c4b61df4883ddd3"
+    },
+    {
+      "path": "figures/prediction_and_splits.svg",
+      "sha256": "d1d3f8e4805014c5fb90ab9e8f193c8b336cf68a29254c6fdfd949b47df8303b"
+    }
+  ]
+}

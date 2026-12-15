@@ -1,0 +1,12 @@
+{
+  "passed": true,
+  "checks": [
+    "Pilot denominator: 120 readers, 109363 observations, 12 texts, 1583 usable words",
+    "All five slope correlations and 2000-resample bootstrap intervals match the coefficients",
+    "Paired average-minus-single-model differences use the same resampled readers",
+    "Held-out RMSE and text-split summaries match their lower-level output tables",
+    "Standalone plotting data match all 120 reader coordinates and stability results",
+    "Standalone PNG and SVG figure hashes match the figure manifest"
+  ],
+  "scope": "Numerical consistency and standalone figure integrity"
+}
