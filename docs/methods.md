@@ -36,7 +36,7 @@ For each reader and text set, fit OLS using `numpy.linalg.lstsq`:
 log TFT = intercept + z_length + z_freq + z_wordnum + text indicators + predictor
 ```
 
-Fit separate versions for `predictor = z_GPT2`, `z_XGLM`, and `M`. These produce the three rows shown on slide 10.
+Fit separate versions for `predictor = z_GPT2`, `z_XGLM`, and `M`. These produce the three predictor rows in the slope-stability comparison.
 
 Then fit one joint regression per reader and set:
 
@@ -44,9 +44,9 @@ Then fit one joint regression per reader and set:
 log TFT = intercept + z_length + z_freq + z_wordnum + text indicators + M + D
 ```
 
-The D coefficients from these regressions produce slide 11. Each observation enters once per fitted model. Within a model, the same reading time is not duplicated as an observation for each LM.
+The D coefficients from these regressions produce the reader-contrast scatter plot. Each observation enters once per fitted model. Within a model, the same reading time is not duplicated as an observation for each LM.
 
-**Average versus JointMean:** the `Average` result is the M slope in a regression containing M alone as the surprisal predictor. `JointMean` is the M slope when D is included too. Their cross-text correlations differ (0.225057 versus 0.243646) because the regressions condition on different predictors. Slide 10 shows `Average`; slide 11 shows `Contrast`. Do not substitute `JointMean` for the average row.
+**Average versus JointMean:** the `Average` result is the M slope in a regression containing M alone as the surprisal predictor. `JointMean` is the M slope when D is included too. Their cross-text correlations differ (0.225057 versus 0.243646) because the regressions condition on different predictors. The slope-stability comparison shows `Average`; the reader-contrast scatter plot shows `Contrast`. Do not substitute `JointMean` for the average row.
 
 ## Correlations and uncertainty
 

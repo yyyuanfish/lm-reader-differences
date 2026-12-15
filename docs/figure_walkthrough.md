@@ -10,7 +10,7 @@ English: “Each raw observation is a reader looking at a word. I estimate the r
 
 There are **120 readers, 109,363 observations, 1,583 usable word positions and 12 texts**. The two initial sets contain six complete texts each: odd versus even text numbers. The correlation is across readers, not across the 109,363 observations.
 
-## Slide 10: does averaging help?
+## Figure 1: does averaging help?
 
 ![Reader slope stability](../figures/slope_stability.png)
 
@@ -33,7 +33,7 @@ There are **120 readers, 109,363 observations, 1,583 usable word positions and 1
 
 **Exact source:** [pilot_correlations.csv](../results/pilot_correlations.csv), [paired_reliability_differences.csv](../results/paired_reliability_differences.csv). The average row is the standalone predictor M, not the M coefficient from a joint M+D regression.
 
-## Slide 11: does model disagreement repeat?
+## Figure 2: does model disagreement repeat?
 
 ![Reader model contrast](../figures/reader_contrast.png)
 
@@ -63,7 +63,7 @@ There are **120 readers, 109,363 observations, 1,583 usable word positions and 1
 
 **Exact source:** [reader_slopes.csv](../results/reader_slopes.csv) for unrounded coefficients; [slide11_reader_contrast.csv](../plot_data/slide11_reader_contrast.csv) for the six-decimal chart coordinates. Changing model order flips both axes and leaves their correlation unchanged.
 
-## Slide 17: prediction and different text splits
+## Figure 3: prediction and different text splits
 
 ![Prediction and split sensitivity](../figures/prediction_and_splits.png)
 
@@ -73,7 +73,7 @@ Train each reader's model on set A and predict that same reader on set B; then r
 
 RMSE is measured on **natural-log milliseconds**, so **lower is better**. Controls score **0.4995**, GPT-2 **0.4975**, XGLM **0.4982**, and the average **0.4975**, after rounding. The exact GPT-2 and average values are 0.497539 and 0.497454. This very small difference is not a demonstrated meaningful advantage. No prediction-comparison interval is reported.
 
-中文：左边问“预测别的文章准不准”，第 10 页问“给读者排出来的效应顺序稳不稳”。两者不是同一个问题，所以平均模型可以稍微降低预测误差，却没有提高斜率稳定性。这里也不是预测从未见过的新读者。
+中文：左边问“预测别的文章准不准”，斜率稳定性图问“给读者排出来的效应顺序稳不稳”。两者不是同一个问题，所以平均模型可以稍微降低预测误差，却没有提高斜率稳定性。这里也不是预测从未见过的新读者。
 
 ### Right side: does the initial text split dominate the result?
 
