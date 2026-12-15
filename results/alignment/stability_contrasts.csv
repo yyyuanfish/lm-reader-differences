@@ -1,0 +1,14 @@
+analysis,comparison,delta_r,lo,hi
+released,M minus D,0.21766411017,0.1153263394,0.31769592652
+compact,M minus D,0.34301318193,0.24841604193,0.43494788565
+gpt,surprisal minus entropy,0.21898686963,0.12635446242,0.31429376591
+gpt,surprisal_only minus entropy_only,0.21452964594,0.12091221682,0.31277655732
+gpt_tokens,surprisal minus entropy,0.21053512281,0.11574978498,0.306234403
+gpt_tokens,surprisal_only minus entropy_only,0.20587644967,0.11230180316,0.30377185337
+gpt_tokens_lag,surprisal minus entropy,0.19983499836,0.10675595194,0.29744389002
+gpt_tokens_lag,surprisal_only minus entropy_only,0.19560155739,0.10630428389,0.29258189202
+compact_tokens,M minus D,0.32927554216,0.23433007724,0.42295401776
+top_sum,surprisal minus entropy,0.2383179859,0.15271645751,0.32945845484
+top_sum,surprisal_only minus entropy_only,0.23658904679,0.15170169951,0.32738043415
+top_sum_adjusted,surprisal minus entropy,0.21815748241,0.1246939121,0.31556708437
+top_sum_adjusted,surprisal_only minus entropy_only,0.21361650561,0.12016400401,0.31135031307

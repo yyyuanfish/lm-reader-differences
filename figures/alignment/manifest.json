@@ -1,0 +1,34 @@
+[
+  {
+    "path": "figures/alignment/stability.svg",
+    "sha256": "4ba5036c4334c3deff0c3c6c3aab65a3421035c21560ad26700ebb3b53478ace"
+  },
+  {
+    "path": "figures/alignment/stability.png",
+    "sha256": "8e800e9ea0e156210ec86cafabbf48a7d96c186e20e192d436aac116570a2109"
+  },
+  {
+    "path": "figures/alignment/prediction.svg",
+    "sha256": "fd978ae3ccc1df7afb2ba0de31a3f885f7ec894742380e8c6817995a9d1bc18d"
+  },
+  {
+    "path": "figures/alignment/prediction.png",
+    "sha256": "63ca31b3320c622fe227da61d5e457a8e40bcba04413ff78070412c288781400"
+  },
+  {
+    "path": "figures/alignment/attention.svg",
+    "sha256": "277407560bad7e4d2b7ef1008f9e2613f8ddb4853fe6b2e58f82936383328439"
+  },
+  {
+    "path": "figures/alignment/attention.png",
+    "sha256": "56772b636ad9d32bcff00e97030a115e206fd5bea7f126e8909e5db256a2b0ef"
+  },
+  {
+    "path": "figures/alignment/main.svg",
+    "sha256": "d1c1ef1c7120ca5665303267fdca33f727f85da5e3be47ea3d2ee5e2290d34ba"
+  },
+  {
+    "path": "figures/alignment/main.png",
+    "sha256": "c79e4c4da3d898d1dca87e6b123849197be2564f2f6732142923396cf8060601"
+  }
+]

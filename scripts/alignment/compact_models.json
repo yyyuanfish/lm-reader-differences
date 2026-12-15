@@ -1,0 +1,40 @@
+{
+  "qwen25": {
+    "repo": "mlx-community/Qwen2.5-0.5B-4bit",
+    "revision": "8b4323d7cf06a376179d6eb5358ed1c66902529a",
+    "files": {
+      "config.json": {
+        "bytes": 807,
+        "git_blob": "d584006d90e80cd2aa9fbb6c7dfcc496b4a90a60"
+      },
+      "model.safetensors": {
+        "bytes": 278064920,
+        "sha256": "f12df4ce5d791cef82d4679abbb666128db18d864b5cdbf11c2ceaf58c6a49ea",
+        "git_blob": "ba9bacc77f67ce90627dab8788bc14887993188b"
+      },
+      "tokenizer.json": {
+        "bytes": 7031673,
+        "git_blob": "d24314ef7f0afd1b678c2e24c767e19f24f86b0e"
+      }
+    }
+  },
+  "smol1": {
+    "repo": "mlx-community/SmolLM-135M-4bit",
+    "revision": "f56bc6adfb74c794203dc8ca94e0bccfe2bcd6cc",
+    "files": {
+      "config.json": {
+        "bytes": 780,
+        "git_blob": "8721c0f71771652b5d44ef3a878f9d0de051a1da"
+      },
+      "model.safetensors": {
+        "bytes": 75789955,
+        "sha256": "3a3d4712e4765b4355cba71631983e3cc4196af9cb537384541ddd63c7f5ba60",
+        "git_blob": "75f9c08ddd71a48b06df534f905af7ed7dd166b1"
+      },
+      "tokenizer.json": {
+        "bytes": 2104556,
+        "git_blob": "f922b1797f0c88e71addc8393787831f2477a4bd"
+      }
+    }
+  }
+}

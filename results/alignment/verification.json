@@ -1,0 +1,11 @@
+{
+  "all_passed": true,
+  "checks": 3140,
+  "readers": 871,
+  "words": 1574,
+  "n_obs": 791855,
+  "bootstrap_draws": 2000,
+  "partitions": 462,
+  "reader_fixtures_tested": 4,
+  "chart_data": "Use stability.csv, prediction.csv and reader_alignment.csv"
+}

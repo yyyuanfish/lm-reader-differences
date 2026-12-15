@@ -4,9 +4,23 @@ An exploratory pilot and proposal for **Computational Cognitive Modeling of Lang
 
 **Question:** if two language models describe the same reader differently, does that disagreement repeat when the reader reads other texts?
 
-This repository contains the completed pilot analysis, numerical outputs, standalone result figures and reproducibility documentation. Presentation files and speaker materials are kept locally. The planned Qwen3/SmolLM3 scoring and hierarchical analysis have **not** been run. The completed pilot uses existing human eye movements and released GPT-2/XGLM surprisal scores. It makes no paid API calls and trains no model.
+This repository contains the completed pilot analysis, numerical outputs, standalone result figures and reproducibility documentation. Presentation files and speaker materials are kept locally. The original pilot uses existing human eye movements and released GPT-2/XGLM scores. The follow-up scores GPT-2 attention, Qwen2.5-0.5B and SmolLM-135M. The larger Qwen3/SmolLM3 pair and a hierarchical model remain untested. It makes no paid API calls and trains no model.
 
-## Expanded results for Thursday
+## New exploratory follow-up • What should we personalize?
+
+[Methods, results and reproduction](docs/alignment.md) · [All tables](results/alignment) · [Analysis scripts](scripts/alignment) · [Figures](figures/alignment)
+
+Using 871 MECO L2 readers and 791,855 matched reader–word observations, I tested whether a reader’s response to a predictor recurs on other passages and whether adapting that response helps predict the same reader’s times on new passages. The comparison includes two LM pairs and two GPT-2 measures. I excluded the second word in each passage from the previous pilot so the entropy calculation always has at least two earlier tokens.
+
+![Reader slope consistency and held-out prediction gain](figures/alignment/main.png)
+
+- Selecting a single model by reader gave weak cross-text agreement. Of 871 readers, 405 switched between GPT-2 and XGLM and 440 switched between Qwen2.5 and SmolLM when in-sample relative fit was re-estimated on the other six passages.
+- Adapting sensitivity to the **mean** standardized surprisal lowered held-out log-time RMSE by 0.073% and 0.059% relative to the respective shared-slope models. Personalizing the contrast alone yielded 0.001% and 0.000%. These are small reductions.
+- Conditional GPT-2 surprisal slopes were more consistent than normalized attention entropy slopes (r = 0.332 versus 0.113). Adding entropy to a surprisal-only prediction model did not give a consistent gain across the two holdout designs.
+
+These analyses probe the same materials. Reader intervals hold passages and fitted predictions fixed. The compact models use 4-bit base weights. Estimated slopes are noisy, and the data do not establish reader types or a causal mechanism. The 871-reader pilot below used a slightly larger set of word positions.
+
+## Earlier expanded pilot on 796,603 records
 
 **871 readers · 796,603 reader–word observations · 1,583 distinct word positions · 12 English passages.** The 120 pilot readers are included. An explicit coverage audit excluded two of the original 873 candidates who lacked one text set. Neither was in the pilot. Every model uses the same observations.
 
