@@ -1,12 +1,16 @@
-# When language models disagree about readers
+# Are you a GPT-2 reader?
 
 An exploratory pilot and proposal for **Computational Cognitive Modeling of Language Processing**, prepared by Yuan Yu for 16–17 December 2026.
 
-**Question:** if two language models describe the same reader differently, does that disagreement repeat when the reader reads other texts?
+Which reader differences repeat across passages, and does learning those differences improve reading-time prediction?
+
+[Illustrated study guide and results](docs/study-guide.md) · [Planned parameter recovery simulation](plan/parameter-recovery.md)
+
+The latest pilot uses 871 readers and 791,855 observations. All earlier analyses remain below for comparison. The proposed simulation has no results yet.
 
 This repository contains the completed pilot analysis, numerical outputs, standalone result figures and reproducibility documentation. Presentation files and speaker materials are kept locally. The original pilot uses existing human eye movements and released GPT-2/XGLM scores. The follow-up scores GPT-2 attention, Qwen2.5-0.5B and SmolLM-135M. The larger Qwen3/SmolLM3 pair and a hierarchical model remain untested. It makes no paid API calls and trains no model.
 
-## New exploratory follow-up • What should we personalize?
+## What should we personalize?
 
 [Methods, results and reproduction](docs/alignment.md) · [All tables](results/alignment) · [Analysis scripts](scripts/alignment) · [Figures](figures/alignment)
 
