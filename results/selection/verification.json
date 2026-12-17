@@ -1,0 +1,28 @@
+{
+  "seed": 20261218,
+  "reader_bootstrap_seed": 20261329,
+  "n_readers": 871,
+  "test_records": 791855,
+  "primary_draws": 50,
+  "secondary_draws": 25,
+  "bootstrap_draws": 2000,
+  "simulations_per_setting": 500,
+  "checks": [
+    {
+      "pair": "released",
+      "draw": 0,
+      "direct_reader_regressions": 3484,
+      "max_slope_error": 9.045542093133463e-14,
+      "max_shared_sse_error": 2.4556356947869062e-11,
+      "max_personal_D_sse_error": 2.4215296434704214e-11
+    },
+    {
+      "pair": "compact",
+      "draw": 0,
+      "direct_reader_regressions": 3484,
+      "max_slope_error": 1.2649603586822877e-13,
+      "max_shared_sse_error": 2.347633198951371e-11,
+      "max_personal_D_sse_error": 2.347633198951371e-11
+    }
+  ]
+}

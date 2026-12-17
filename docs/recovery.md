@@ -98,6 +98,8 @@ Use `--data-dir PATH` on the first command if the downloaded files live outside 
 
 ## Next test
 
+The [word selection experiment](word-selection.md) has now been run. The original work plan below records the intended comparisons. See the [updated timeline](word-selection.md#remaining-work) for the work that remains.
+
 1. **Week 1.** Fix the primary comparison as GPT-2/XGLM D, with M as a reference. Specify a fixed word count, minimum coverage per passage, control variables, target correlations and a second model pair as a check.
 2. **Week 2.** Within training passages compare random samples against samples enriched for large absolute model differences, keeping both contrast signs. Match word length, frequency and position. Select using word features only. Compare slope error and correlation recovery at equal counts, including the zero-correlation case.
 3. **Week 3.** Test whether the estimated personal adjustment improves prediction on unselected, held-out whole passages. Compare against shared slopes and reader-specific lexical controls. Check previous-word surprisal and report any loss of generality under enrichment.

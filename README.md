@@ -10,6 +10,16 @@ The latest pilot uses 871 readers and 791,855 observations. The recovery study u
 
 This repository contains the completed pilot analysis, numerical outputs, standalone result figures and reproducibility documentation. Presentation files and speaker materials are kept locally. The original pilot uses existing human eye movements and released GPT-2/XGLM scores. The follow-up scores GPT-2 attention, Qwen2.5-0.5B and SmolLM-135M. The larger Qwen3/SmolLM3 pair and a hierarchical model remain untested. It makes no paid API calls and trains no model.
 
+## Does word selection improve individual prediction?
+
+[Word selection experiment](docs/word-selection.md) · [Protocol](plan/word-selection.md) · [Code](scripts/selection) · [Results](results/selection)
+
+With the same number of training records, giving priority to words where the models disagree changed the correlation of disagreement slopes by +0.014 for GPT-2/XGLM and −0.022 for Qwen2.5/SmolLM. Both paired reader intervals included zero.
+
+![Cross-text consistency at equal word counts](figures/selection/reliability.png)
+
+For GPT-2/XGLM the incremental benefit of a personal disagreement slope rose by 0.00092 percentage points. The change was sensitive to which passages supplied the training data. With the second pair the enriched sample selected no personal adjustment. All analyses reuse the same 12 English passages.
+
 ## More readers or more words per reader?
 
 With a **hypothetical true correlation of 0.60** and a true slope SD of 0.03, the estimated cross-text correlation for GPT-2 surprisal averaged 0.332 over 500 simulations. Doubling the readers reduced variation across runs and left the average at 0.333. Doubling independent information per person raised it to 0.427. When the true correlation was zero, more readers gave lower estimation error in the tested scenarios.
@@ -18,7 +28,7 @@ With a **hypothetical true correlation of 0.60** and a true slope SD of 0.03, th
 
 Reusing the real records at roughly the same total count, we obtained mean r = 0.198 for 870 readers at half length versus 0.331 for 435 readers at full length. The model contrast gave mixed results across pairs. The [full report](docs/recovery.md) distinguishes simulated recovery from observed consistency and explains how equally stable responses can produce different measured correlations.
 
-[Aggregate results](results/recovery) · [Reproduction steps](docs/recovery.md#method-and-reproducibility) · [Next test](docs/recovery.md#next-test)
+[Aggregate results](results/recovery) · [Reproduction steps](docs/recovery.md#method-and-reproducibility) · [Completed selection experiment](docs/word-selection.md)
 
 ## What should we personalize?
 

@@ -55,3 +55,9 @@ For GPT-2 alone, adapting surprisal in the joint surprisal and entropy regressio
 The target correlation was set to 0.60 and both slope SDs to 0.03 for this example. Across 500 runs, more words per reader brought the estimated surprisal correlation closer to the target. More readers reduced its variation. The real-data check compared about 395,500 existing observations in each arm. Its results for disagreement varied across model pairs.
 
 [Full simulations, real-data checks and future design](recovery.md) · [Original protocol](../plan/parameter-recovery.md)
+
+## 6. Selecting words at equal counts
+
+![Personal slope gains with random and high-disagreement selection](../figures/selection/personalization.png)
+
+The first pair gained 0.00092 percentage points of extra prediction benefit from a personal D slope. Its cross-text reliability change was uncertain, and the second model pair did not show a consistent improvement. [Word selection, matched controls and passage checks](word-selection.md)
