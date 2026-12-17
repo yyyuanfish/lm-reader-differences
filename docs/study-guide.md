@@ -1,5 +1,7 @@
 # Which reader differences carry over to new passages?
 
+**Follow-up.** The [hierarchical model and recovery study](hierarchy.md) extends this earlier analysis. Its primary prediction target is an individual slope on a held-out passage.
+
 This guide links the exploratory MECO L2 results to their source tables. The last section links the observed estimates to a simulation with known reader differences.
 
 [Analysis and reproduction](alignment.md) · [All aggregate estimates](../results/alignment) · [Research code](../scripts/alignment) · [Recovery results](recovery.md)

@@ -1,5 +1,7 @@
 # More readers or more words per reader?
 
+**Follow-up.** The [hierarchical model and recovery study](hierarchy.md) extends this earlier analysis. Its primary prediction target is an individual slope on a held-out passage.
+
 **Exploratory parameter recovery study · 17 December 2026**
 
 When the aim was to recover a positive cross-text correlation from estimated reader slopes, **more usable words per reader reduced underestimation** in our main simulations. **More independent readers reduced variation across repeated studies.** Which design did better depended on the target. When the true correlation was zero, extra readers yielded lower estimation error.
@@ -103,4 +105,4 @@ The [word selection experiment](word-selection.md) has now been run. The origina
 1. **Week 1.** Fix the primary comparison as GPT-2/XGLM D, with M as a reference. Specify a fixed word count, minimum coverage per passage, control variables, target correlations and a second model pair as a check.
 2. **Week 2.** Within training passages compare random samples against samples enriched for large absolute model differences, keeping both contrast signs. Match word length, frequency and position. Select using word features only. Compare slope error and correlation recovery at equal counts, including the zero-correlation case.
 3. **Week 3.** Test whether the estimated personal adjustment improves prediction on unselected, held-out whole passages. Compare against shared slopes and reader-specific lexical controls. Check previous-word surprisal and report any loss of generality under enrichment.
-4. **Week 4.** Write up all comparisons and reproduce the results. Keep a hierarchical measurement model for weeks 5–6 only if simulations show its variance and correlation estimates are identifiable. New texts would be needed for an independent replication.
+4. **Week 4.** Write up all comparisons and reproduce the results. A subsequent study tested a hierarchical measurement model and weak-effect recovery. New texts would be needed for an independent replication.

@@ -2,13 +2,23 @@
 
 An exploratory pilot and proposal for **Computational Cognitive Modeling of Language Processing**, prepared by Yuan Yu for 16–17 December 2026.
 
-Which reader differences repeat across passages, and does learning those differences improve reading-time prediction?
+**Which reader differences carry over to new passages?** We tested how much model-specific responses add beyond general sensitivity to unexpected words.
+
+[Hierarchical model and recovery study](docs/hierarchy.md) · [Code](scripts/hierarchy) · [Aggregate tables](results/hierarchy) · [Figures](figures/hierarchy)
+
+Across 871 MECO L2 readers, the general response was predictable on held-out passages under two noise specifications (r = 0.242 and 0.241). The GPT-2/XGLM contrast changed from 0.024 to −0.009 after accounting for general sensitivity. The Qwen2.5/SmolLM contrast stayed near zero. These correlations compare reader slopes. Word-level prediction is a separate test.
+
+![Held-out passage estimates and conditional reader intervals](figures/hierarchy/held_out.png)
+
+In 10,000 simulated data sets, a one-step estimator often missed weak model-specific differences. Fifteen separate full likelihood fits checked its behavior. Treat the detection rates as design-specific. The [noise stress test and split check](docs/hierarchy.md#what-if-we-underestimate-noise) explain why a reader-by-passage effect remains uncertain.
+
+## Earlier pilot studies
 
 [Illustrated study guide and results](docs/study-guide.md) · [Parameter recovery results](docs/recovery.md) · [Original protocol](plan/parameter-recovery.md)
 
-The latest pilot uses 871 readers and 791,855 observations. The recovery study uses these data to compare two ways of increasing the number of observations. Earlier analyses remain below for comparison.
+The four-model pilot uses 871 readers and 791,855 observations. The recovery study uses these data to compare two ways of increasing the number of observations. Earlier analyses remain below for comparison.
 
-This repository contains the completed pilot analysis, numerical outputs, standalone result figures and reproducibility documentation. Presentation files and speaker materials are kept locally. The original pilot uses existing human eye movements and released GPT-2/XGLM scores. The follow-up scores GPT-2 attention, Qwen2.5-0.5B and SmolLM-135M. The larger Qwen3/SmolLM3 pair and a hierarchical model remain untested. It makes no paid API calls and trains no model.
+This repository contains the completed pilot analysis, numerical outputs, standalone result figures and reproducibility documentation. Presentation files and speaker materials are kept locally. The original pilot uses existing human eye movements and released GPT-2/XGLM scores. The follow-up scores GPT-2 attention, Qwen2.5-0.5B and SmolLM-135M. The larger Qwen3/SmolLM3 pair remains untested. It makes no paid API calls and trains no model.
 
 ## Does word selection improve individual prediction?
 
@@ -165,7 +175,7 @@ The verification script recomputes correlations, bootstrap intervals, paired dif
 - The 20 text splits overlap. They are sensitivity checks, not independent replications.
 - No conclusion about Qwen, SmolLM, Astra, a cognitive mechanism or a causal effect follows from these baseline results.
 
-The [parameter recovery study](docs/recovery.md) followed this pilot. A joint hierarchical model remains a conditional extension.
+The [parameter recovery study](docs/recovery.md) followed this pilot. The [hierarchical measurement analysis](docs/hierarchy.md) followed the recovery and selection studies.
 
 ## Data and attribution
 

@@ -1,5 +1,7 @@
 # Do words with large model disagreements reveal stable reader differences?
 
+**Follow-up.** The [hierarchical model and recovery study](hierarchy.md) extends this earlier analysis. Its primary prediction target is an individual slope on a held-out passage.
+
 **Exploratory follow-up · 17 December 2026**
 
 Giving priority to words where two models disagree **did not consistently improve cross-text reliability**. In the GPT-2/XGLM comparison, it produced a small increase in the extra prediction gain from a personal disagreement slope. Almost all of the reduction in overall error was also available with shared slopes. The second pair showed no positive benefit from personalizing disagreement on the enriched sample.
@@ -87,4 +89,4 @@ In the CSV files, filter on `budget=50`, `matching=lexical`, `comparison=selecte
 
 ## Remaining work
 
-Keep the two questions about reliability and useful prediction. Treat word selection as a diagnostic for measurement precision. In week one, distinguish the primary comparisons from post hoc checks. In week two, repeat matched selection across alternative whole-passage partitions. In week three, check preceding-word surprisal and use simulation to assess a noise-aware slope estimator. In week four, write and reproduce the study. Reserve a hierarchical model for weeks five and six if the simulation supports it. Testing genuinely new materials would require another corpus.
+Keep the two questions about reliability and useful prediction. Treat word selection as a diagnostic for measurement precision. In week one, distinguish the primary comparisons from post hoc checks. In week two, repeat matched selection across alternative whole-passage partitions. In week three, check preceding-word surprisal and use simulation to assess a noise-aware slope estimator. In week four, write and reproduce the study. The subsequent hierarchical study is now complete. Testing genuinely new materials would require another corpus.

@@ -1,8 +1,10 @@
 # Original pilot methods for 120 readers
 
+**Follow-up.** The [hierarchical model and recovery study](hierarchy.md) extends this earlier analysis. Its primary prediction target is an individual slope on a held-out passage.
+
 See [the expanded methods](expanded.md) for the 871-reader run, the coverage audit and the new prediction benchmark.
 
-This document describes the **completed exploratory OLS pilot**. The proposed joint hierarchical model and new-model scoring are future work. Code: [run_pilot.py](../scripts/run_pilot.py). Results: [pilot_summary.json](../results/pilot_summary.json).
+This document describes the **completed exploratory OLS pilot**. Subsequent studies scored additional models and fitted a hierarchical measurement model. Code: [run_pilot.py](../scripts/run_pilot.py). Results: [pilot_summary.json](../results/pilot_summary.json).
 
 ## Data and inclusion
 
