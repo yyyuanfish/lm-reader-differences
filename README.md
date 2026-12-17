@@ -4,11 +4,21 @@ An exploratory pilot and proposal for **Computational Cognitive Modeling of Lang
 
 Which reader differences repeat across passages, and does learning those differences improve reading-time prediction?
 
-[Illustrated study guide and results](docs/study-guide.md) · [Planned parameter recovery simulation](plan/parameter-recovery.md)
+[Illustrated study guide and results](docs/study-guide.md) · [Parameter recovery results](docs/recovery.md) · [Original protocol](plan/parameter-recovery.md)
 
-The latest pilot uses 871 readers and 791,855 observations. All earlier analyses remain below for comparison. The proposed simulation has no results yet.
+The latest pilot uses 871 readers and 791,855 observations. The recovery study uses these data to compare two ways of increasing the number of observations. Earlier analyses remain below for comparison.
 
 This repository contains the completed pilot analysis, numerical outputs, standalone result figures and reproducibility documentation. Presentation files and speaker materials are kept locally. The original pilot uses existing human eye movements and released GPT-2/XGLM scores. The follow-up scores GPT-2 attention, Qwen2.5-0.5B and SmolLM-135M. The larger Qwen3/SmolLM3 pair and a hierarchical model remain untested. It makes no paid API calls and trains no model.
+
+## More readers or more words per reader?
+
+With a **hypothetical true correlation of 0.60** and a true slope SD of 0.03, the estimated cross-text correlation for GPT-2 surprisal averaged 0.332 over 500 simulations. Doubling the readers reduced variation across runs and left the average at 0.333. Doubling independent information per person raised it to 0.427. When the true correlation was zero, more readers gave lower estimation error in the tested scenarios.
+
+![Simulation at an equal total observation count, showing the mean correlation and its variability across runs](figures/recovery/allocation.png)
+
+Reusing the real records at roughly the same total count, we obtained mean r = 0.198 for 870 readers at half length versus 0.331 for 435 readers at full length. The model contrast gave mixed results across pairs. The [full report](docs/recovery.md) distinguishes simulated recovery from observed consistency and explains how equally stable responses can produce different measured correlations.
+
+[Aggregate results](results/recovery) · [Reproduction steps](docs/recovery.md#method-and-reproducibility) · [Next test](docs/recovery.md#next-test)
 
 ## What should we personalize?
 
@@ -145,7 +155,7 @@ The verification script recomputes correlations, bootstrap intervals, paired dif
 - The 20 text splits overlap. They are sensitivity checks, not independent replications.
 - No conclusion about Qwen, SmolLM, Astra, a cognitive mechanism or a causal effect follows from these baseline results.
 
-The next study will test parameter recovery and fit a joint hierarchical model before interpreting reader-effect covariance/correlation. See [methods](docs/methods.md).
+The [parameter recovery study](docs/recovery.md) followed this pilot. A joint hierarchical model remains a conditional extension.
 
 ## Data and attribution
 

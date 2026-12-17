@@ -1,0 +1,38 @@
+{
+  "seed": 20261217,
+  "draws_per_condition": 500,
+  "python": "3.12.16",
+  "numpy": "2.3.5",
+  "pandas": "2.2.3",
+  "checks": [
+    {
+      "pair": "released",
+      "synthetic_fits": 5226,
+      "all_readers": 871,
+      "all_rows": 791855,
+      "max_synthetic_slope_error": 1.0404177519518498e-13,
+      "max_cov_error": 7.632783294297951e-17,
+      "max_pilot_slope_error": 1.0273032424734652e-13
+    },
+    {
+      "pair": "compact",
+      "synthetic_fits": 5226,
+      "all_readers": 871,
+      "all_rows": 791855,
+      "max_synthetic_slope_error": 1.509972702429252e-13,
+      "max_cov_error": 3.122502256758253e-17,
+      "max_pilot_slope_error": 1.5001888620247428e-13
+    },
+    {
+      "pair": "gpt",
+      "synthetic_fits": 5226,
+      "all_readers": 871,
+      "all_rows": 791855,
+      "max_synthetic_slope_error": 5.1514348342607263e-14,
+      "max_cov_error": 4.336808689942018e-18,
+      "max_pilot_slope_error": 5.03971864240782e-14
+    }
+  ],
+  "gaussian_conditions": 735,
+  "stress_conditions": 36
+}

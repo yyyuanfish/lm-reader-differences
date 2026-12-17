@@ -2,7 +2,7 @@
 
 **Exploratory MECO L2 reanalysis.** Each comparison asks two related questions. Does an estimated reader effect recur when the passages change? Does learning the effect from some passages help predict reading times on other passages?
 
-[Primary figure data](../results/alignment/matched_effects.csv) · [Full results](../results/alignment) · [Protocol](../plan/alignment-protocol.md) · [Additional checks](../plan/alignment-robustness.md)
+[Primary figure data](../results/alignment/matched_effects.csv) · [Full results](../results/alignment) · [Protocol](../plan/alignment-protocol.md) · [Additional checks](../plan/alignment-robustness.md) · [Parameter recovery results](recovery.md)
 
 ![Within-specification comparisons](../figures/alignment/main.png)
 

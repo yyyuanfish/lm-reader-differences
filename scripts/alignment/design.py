@@ -9,7 +9,7 @@ cache=root/'analysis_outputs/alignment'
 out=root/'results/alignment'
 out.mkdir(exist_ok=True,parents=True)
 cache.mkdir(exist_ok=True,parents=True)
-def build(data,modern):
+def build(data,modern,*,recovery_rows=False):
     # Filter exactly as in the released-score pilot. Do not use skipped words as zero-duration rows.
     cols=['uniform_id','lang','trialnum','wordnum','unique_id','dur','firstrun.dur','firstfix.dur','length','freq','GPT2_res','XGLM_res']
     w=pd.read_csv(data/'surprisal_mecol2.csv')[['unique_id','wordnum','GPT2','XGLM']]
@@ -58,6 +58,12 @@ def build(data,modern):
     features+=['y']
     assert np.isfinite(d[features].to_numpy()).all()
     stim=d.drop_duplicates('unique_id').sort_values(['text','wordnum'])
+    if recovery_rows:
+        # Anonymous local row indices suffice for re-creating the observed designs.
+        r=pd.Categorical(d.uniform_id,categories=sorted(keep)).codes
+        word=pd.Index(stim.unique_id).get_indexer(d.unique_id)
+        assert r.min()==word.min()==0
+        return r,word,d.y.to_numpy()
     f=stim[features[1:-1]]
     audit.update({'n_readers':len(keep),'n_obs':len(d),'n_words':len(stim),'n_texts':int(stim.text.nunique()),
          'n_language_labels':int(d.lang.nunique()),'n_excluded_from_pilot':len(prev)-len(keep),

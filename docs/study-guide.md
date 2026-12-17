@@ -1,8 +1,8 @@
 # Which reader differences carry over to new passages?
 
-This guide links the exploratory MECO L2 results to their source tables. The four exhibits below use the same numbers and labels as the current analysis. The last exhibit is a research plan.
+This guide links the exploratory MECO L2 results to their source tables. The last section links the observed estimates to a simulation with known reader differences.
 
-[Analysis and reproduction](alignment.md) · [All aggregate estimates](../results/alignment) · [Research code](../scripts/alignment) · [Parameter recovery plan](../plan/parameter-recovery.md)
+[Analysis and reproduction](alignment.md) · [All aggregate estimates](../results/alignment) · [Research code](../scripts/alignment) · [Recovery results](recovery.md)
 
 ## 1. Study design
 
@@ -48,8 +48,10 @@ Positive percentages mean lower root mean squared error on held-out log times. E
 
 For GPT-2 alone, adapting surprisal in the joint surprisal and entropy regression lowered error by 0.0810%. After personal lexical effects the additional gain was 0.0226%. Under leave-one-passage-out testing, personal model selection for the first pair beat a changing global selection by 0.0615%, but increased error by 0.0087% against fixed GPT-2. Interpretation depends on the baseline. [Primary results](../results/alignment/prediction.csv) · [Alternate split](../results/alignment/prediction_lopo.csv) · [Baseline comparisons](../results/alignment/alternative_baselines.csv)
 
-## 5. Planned simulation
+## 5. More readers or more words?
 
-![Planned simulation with the same known cross-half correlation for two effects, for example 0.60](../figures/study/recovery-design.png)
+![Simulated cross-text r under two equal-observation expansion strategies](../figures/recovery/allocation.png)
 
-The 0.60 correlation is a proposed input. The 500 runs per condition are planned. The aim is to learn whether equally stable effects can look different because one is harder to estimate. See [assumptions, controls and interpretation](../plan/parameter-recovery.md).
+The target correlation was set to 0.60 and both slope SDs to 0.03 for this example. Across 500 runs, more words per reader brought the estimated surprisal correlation closer to the target. More readers reduced its variation. The real-data check compared about 395,500 existing observations in each arm. Its results for disagreement varied across model pairs.
+
+[Full simulations, real-data checks and future design](recovery.md) · [Original protocol](../plan/parameter-recovery.md)

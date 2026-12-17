@@ -1,6 +1,6 @@
 # Can the design recover stable reader effects?
 
-**Planned analysis, 17 December 2026.** This protocol follows inspection of the [observed results](../docs/alignment.md). It is an exploratory proposal. There are no simulation estimates here.
+**Original protocol, 17 December 2026.** This protocol follows inspection of the [observed results](../docs/alignment.md). It is an exploratory proposal. The protocol below is preserved for comparison. The [completed analysis](../docs/recovery.md) includes deviations, results and an [updated work plan](../docs/recovery.md#next-test).
 
 ## Motivation and estimands
 
